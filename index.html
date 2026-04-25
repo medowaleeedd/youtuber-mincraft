@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraftMaster | قناة ماين كرافت</title>
+  <!-- Google Fonts: VT323 for gaming pixel feel, Cairo for Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Cairo:wght@400;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== CURSOR PARTICLE CANVAS ========== -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ========== STICKY NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- Logo -->
+      <a href="#home" class="nav-logo" onclick="showSection('home')">
+        <span class="logo-block">⛏</span>
+        <span class="logo-text">CraftMaster</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#" class="nav-link active" onclick="showSection('home'); setActive(this)">🏠 الرئيسية</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('videos'); setActive(this)">🎬 الفيديوهات</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('about'); setActive(this)">👤 عني</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('contact'); setActive(this)">📩 تواصل</a></li>
+      </ul>
+
+      <!-- Subscribe Button -->
+      <a href="#" class="btn-subscribe nav-subscribe" onclick="handleSubscribe(event)">
+        <span>🔔</span> اشترك
+      </a>
+
+      <!-- Mobile Hamburger -->
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#" onclick="showSection('home'); setActive(this); closeMenu()">🏠 الرئيسية</a>
+      <a href="#" onclick="showSection('videos'); setActive(this); closeMenu()">🎬 الفيديوهات</a>
+      <a href="#" onclick="showSection('about'); setActive(this); closeMenu()">👤 عني</a>
+      <a href="#" onclick="showSection('contact'); setActive(this); closeMenu()">📩 تواصل</a>
+      <a href="#" class="btn-subscribe mobile-sub" onclick="handleSubscribe(event); closeMenu()">🔔 اشترك الآن</a>
+    </div>
+  </nav>
+
+  <!-- ================================================================
+       SECTION 1: HOME PAGE
+  ================================================================ -->
+  <section id="home" class="page-section active">
+
+    <!-- HERO BANNER -->
+    <div class="hero">
+      <!-- Falling blocks background animation -->
+      <div class="blocks-rain" id="blocks-rain"></div>
+
+      <div class="hero-content">
+        <!-- Avatar with Minecraft frame -->
+        <div class="avatar-wrapper reveal">
+          <div class="avatar-frame">
+            <img
+              src="https://api.dicebear.com/7.x/pixel-art/svg?seed=craftmaster&backgroundColor=1a5c2a&scale=90"
+              alt="CraftMaster Avatar"
+              class="avatar-img"
+            />
+            <div class="avatar-glow"></div>
+          </div>
+          <div class="avatar-badge">⚡ LIVE</div>
+        </div>
+
+        <!-- Channel Info -->
+        <div class="hero-info reveal delay-1">
+          <p class="hero-tag">// قناة ماين كرافت العربية الأولى</p>
+          <h1 class="hero-title">
+            <span class="pixel-text">CRAFT</span><span class="pixel-green">MASTER</span>
+          </h1>
+          <p class="hero-sub">🎮 مرحباً بك في عالم البناء والمغامرة · ماين كرافت بلا حدود</p>
+
+          <!-- Stats Row -->
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-num" data-target="2400000">0</span>
+              <span class="stat-label">مشترك</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-target="850">0</span>
+              <span class="stat-label">فيديو</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-target="120000000">0</span>
+              <span class="stat-label">مشاهدة</span>
+            </div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="hero-btns">
+            <button class="btn-mc btn-primary" onclick="handleSubscribe(event)">
+              <span>🔔</span> اشترك الآن
+            </button>
+            <button class="btn-mc btn-secondary" onclick="showSection('videos'); setActiveByName('videos')">
+              <span>▶</span> شاهد الفيديوهات
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-down">
+        <div class="scroll-arrow"></div>
+        <span>مرر للأسفل</span>
+      </div>
+    </div>
+
+    <!-- LATEST VIDEOS -->
+    <div class="section-block">
+      <div class="section-header reveal">
+        <h2 class="section-title"><span class="green">⛏</span> آخر الفيديوهات</h2>
+        <button class="btn-mc btn-sm" onclick="showSection('videos'); setActiveByName('videos')">عرض الكل ←</button>
+      </div>
+
+      <div class="videos-grid" id="latest-videos-grid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+
+    <!-- FEATURES STRIP -->
+    <div class="features-strip reveal">
+      <div class="feature-item">
+        <span class="feature-icon">🏗️</span>
+        <h3>بناء إبداعي</h3>
+        <p>أكبر مشاريع البناء والتصميم</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">⚔️</span>
+        <h3>تحديات قتالية</h3>
+        <p>أصعب التحديات والمعارك</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🌍</span>
+        <h3>عوالم جديدة</span>
+        <p>استكشاف عوالم لا نهاية لها</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🎓</span>
+        <h3>دروس احترافية</h3>
+        <p>تعلم من الصفر للاحتراف</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================================================================
+       SECTION 2: VIDEOS PAGE
+  ================================================================ -->
+  <section id="videos" class="page-section">
+
+    <div class="page-header">
+      <div class="page-header-bg"></div>
+      <h1 class="page-title">🎬 <span class="green">جميع الفيديوهات</span></h1>
+      <p>اكتشف مئات الفيديوهات في عالم ماين كرافت</p>
+    </div>
+
+    <!-- Filter / Sort Bar -->
+    <div class="filter-bar reveal">
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-btn active" onclick="filterVideos('all', this)">🎮 الكل</button>
+        <button class="filter-btn" onclick="filterVideos('build', this)">🏗️ بناء</button>
+        <button class="filter-btn" onclick="filterVideos('survival', this)">⚔️ سرفايفل</button>
+        <button class="filter-btn" onclick="filterVideos('challenge', this)">🔥 تحديات</button>
+        <button class="filter-btn" onclick="filterVideos('tutorial', this)">🎓 دروس</button>
+      </div>
+      <div class="sort-control">
+        <label>ترتيب:</label>
+        <select id="sort-select" onchange="sortVideos(this.value)">
+          <option value="newest">الأحدث</option>
+          <option value="popular">الأكثر مشاهدة</option>
+          <option value="oldest">الأقدم</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Videos Grid - Full -->
+    <div class="videos-grid full-grid reveal" id="all-videos-grid">
+      <!-- Injected by JS -->
+    </div>
+
+  </section>
+
+  <!-- ================================================================
+       SECTION 3: ABOUT PAGE
+  ================================================================ -->
+  <section id="about" class="page-section">
+
+    <div class="page-header">
+      <div class="page-header-bg"></div>
+      <h1 class="page-title">👤 <span class="green">عن القناة</span></h1>
+    </div>
+
+    <div class="about-wrapper">
+
+      <!-- Left: Avatar & Social -->
+      <div class="about-avatar-col reveal">
+        <div class="about-avatar-frame">
+          <img
+            src="https://api.dicebear.com/7.x/pixel-art/svg?seed=craftmaster&backgroundColor=1a5c2a&scale=90"
+            alt="CraftMaster"
+            class="about-avatar-img"
+          />
+        </div>
+        <h2 class="about-name">CraftMaster</h2>
+        <p class="about-role">🎮 يوتيوبر · ماين كرافت</p>
+
+        <!-- Live Subscriber Counter -->
+        <div class="sub-counter-box">
+          <p class="sub-label">عدد المشتركين</p>
+          <div class="sub-counter" id="sub-counter">2,400,000</div>
+          <div class="sub-bar">
+            <div class="sub-bar-fill" id="sub-bar-fill"></div>
+          </div>
+          <p class="sub-next">الهدف القادم: <strong>2,500,000</strong></p>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-links">
+          <a href="#" class="social-btn yt">▶ يوتيوب</a>
+          <a href="#" class="social-btn tw">🐦 تويتر</a>
+          <a href="#" class="social-btn tg">📱 تيليغرام</a>
+          <a href="#" class="social-btn dc">🎮 ديسكورد</a>
+        </div>
+      </div>
+
+      <!-- Right: Bio & Timeline -->
+      <div class="about-bio-col reveal delay-1">
+        <div class="bio-card">
+          <h3>🗒️ نبذة عني</h3>
+          <p>
+            أهلاً وسهلاً! أنا <strong>CraftMaster</strong>، يوتيوبر عربي متخصص في عالم ماين كرافت منذ عام 2016.
+            أنشر محتوى متنوعاً يشمل مشاريع البناء الضخمة، تحديات السرفايفل الصعبة، ودروس تعليمية لكل المستويات.
+          </p>
+          <p>
+            هدفي أن أجعل من ماين كرافت تجربة ممتعة ومثيرة للجميع، من المبتدئين حتى المحترفين. أؤمن بأن الإبداع
+            لا حدود له في هذا العالم الافتراضي!
+          </p>
+        </div>
+
+        <!-- Achievement Timeline -->
+        <div class="timeline">
+          <h3>🏆 المسيرة والإنجازات</h3>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2016</span>
+              <h4>البداية 🌱</h4>
+              <p>أنشأت القناة وبدأت رحلتي في عالم ماين كرافت</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal delay-1">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2018</span>
+              <h4>أول 100,000 مشترك 🎉</h4>
+              <p>وصلت لأول مرحلة مهمة في مسيرتي</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal delay-2">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2020</span>
+              <h4>مليون مشترك 💎</h4>
+              <p>تجاوزنا المليون معاً في أصعب فترة!</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal delay-3">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2024</span>
+              <h4>2.4 مليون مشترك 🚀</h4>
+              <p>مستمرون في النمو بفضلكم</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="skills-block">
+          <h3>🎯 المهارات</h3>
+          <div class="skill-bar-row">
+            <span>البناء والتصميم</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="95"></div></div>
+            <span>95%</span>
+          </div>
+          <div class="skill-bar-row">
+            <span>السرفايفل</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="88"></div></div>
+            <span>88%</span>
+          </div>
+          <div class="skill-bar-row">
+            <span>ريدستون</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="75"></div></div>
+            <span>75%</span>
+          </div>
+          <div class="skill-bar-row">
+            <span>الإبداع والترفيه</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="99"></div></div>
+            <span>99%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================================================================
+       SECTION 4: CONTACT PAGE
+  ================================================================ -->
+  <section id="contact" class="page-section">
+
+    <div class="page-header">
+      <div class="page-header-bg"></div>
+      <h1 class="page-title">📩 <span class="green">تواصل معي</span></h1>
+      <p>لديك سؤال أو اقتراح؟ أنا هنا!</p>
+    </div>
+
+    <div class="contact-wrapper">
+
+      <!-- Contact Info Cards -->
+      <div class="contact-info reveal">
+        <div class="contact-card">
+          <span class="contact-icon">📧</span>
+          <h4>البريد الإلكتروني</h4>
+          <p>craftmaster@gmail.com</p>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon">🤝</span>
+          <h4>التعاون والإعلانات</h4>
+          <p>business@craftmaster.yt</p>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon">🎮</span>
+          <h4>الديسكورد</h4>
+          <p>discord.gg/craftmaster</p>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon">⚡</span>
+          <h4>وقت الرد</h4>
+          <p>خلال 24-48 ساعة</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-wrapper reveal delay-1">
+        <div class="form-header">
+          <h3>✉️ أرسل رسالة</h3>
+          <p>سأرد عليك في أقرب وقت ممكن</p>
+        </div>
+
+        <div class="contact-form" id="contact-form">
+          <div class="form-group">
+            <label for="name">الاسم <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" id="name" placeholder="اسمك الكريم" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">📧</span>
+              <input type="email" id="email" placeholder="example@email.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">الموضوع</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📝</span>
+              <select id="subject">
+                <option value="">-- اختر الموضوع --</option>
+                <option>اقتراح فيديو</option>
+                <option>طلب تعاون</option>
+                <option>سؤال تقني</option>
+                <option>إبلاغ عن مشكلة</option>
+                <option>أخرى</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">الرسالة <span class="required">*</span></label>
+            <div class="input-wrapper textarea-wrapper">
+              <textarea id="message" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+            </div>
+            <span class="char-count" id="char-count">0 / 500</span>
+          </div>
+
+          <button class="btn-mc btn-primary submit-btn" onclick="submitForm(event)">
+            <span class="btn-icon">⛏</span>
+            <span class="btn-text">إرسال الرسالة</span>
+          </button>
+        </div>
+
+        <!-- Success Message (hidden) -->
+        <div class="form-success" id="form-success">
+          <div class="success-icon">✅</div>
+          <h3>تم الإرسال بنجاح!</h3>
+          <p>شكراً لتواصلك، سأرد عليك قريباً.</p>
+          <button class="btn-mc btn-sm" onclick="resetForm()">إرسال رسالة أخرى</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SUBSCRIBE TOAST NOTIFICATION
+  ================================================================ -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">🔔</span>
+    <div class="toast-text">
+      <strong>تم الاشتراك!</strong>
+      <p>مرحباً بك في مجتمع CraftMaster 🎮</p>
+    </div>
+    <button class="toast-close" onclick="hideToast()">✕</button>
+  </div>
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-block">⛏</span>
+        <span class="logo-text">CraftMaster</span>
+        <p>قناة ماين كرافت العربية الأولى · إبداع بلا حدود</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>روابط سريعة</h4>
+        <a href="#" onclick="showSection('home')">الرئيسية</a>
+        <a href="#" onclick="showSection('videos')">الفيديوهات</a>
+        <a href="#" onclick="showSection('about')">عني</a>
+        <a href="#" onclick="showSection('contact')">تواصل</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>التواصل الاجتماعي</h4>
+        <a href="#">▶ يوتيوب</a>
+        <a href="#">🐦 تويتر</a>
+        <a href="#">📱 تيليغرام</a>
+        <a href="#">🎮 ديسكورد</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 CraftMaster · جميع الحقوق محفوظة · صُنع بـ ❤️ و ⛏</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

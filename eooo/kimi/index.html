@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrafterKing - قناة ماينكرافت</title>
+    <!-- ربط ملف CSS الخارجي -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- خطوط Google Fonts مناسبة للألعاب -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<base target="_blank">
+</head>
+<body>
+    <!-- ====== Navbar ثابت (Sticky) ====== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">⛏️</span>
+                <span class="logo-text">CrafterKing</span>
+            </a>
+
+            <!-- زر القائمة للموبايل -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- روابط التنقل -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#videos" class="nav-link">الفيديوهات</a></li>
+                <li><a href="#about" class="nav-link">عنّي</a></li>
+                <li><a href="#contact" class="nav-link">تواصل</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ====== Home Page (الرئيسية) ====== -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="avatar-container">
+                <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=CrafterKing&backgroundColor=b6e3f4" alt="Avatar" class="avatar">
+                <div class="avatar-glow"></div>
+            </div>
+            <h1 class="hero-title">CrafterKing</h1>
+            <p class="hero-subtitle">مغامرات لا نهائية في عالم مكعّب</p>
+
+            <!-- عداد المشتركين -->
+            <div class="subscriber-counter">
+                <div class="counter-box">
+                    <span class="counter-label">المشتركين</span>
+                    <span class="counter-number" id="subscriberCount">0</span>
+                    <span class="counter-suffix">مشترك</span>
+                </div>
+            </div>
+
+            <!-- زر Subscribe وهمي -->
+            <button class="subscribe-btn" id="subscribeBtn">
+                <span class="btn-icon">🔔</span>
+                <span class="btn-text">اشترك الآن</span>
+            </button>
+        </div>
+
+        <!-- تأثير البلوكات العائمة في الخلفية -->
+        <div class="floating-blocks">
+            <div class="block block-1">🟩</div>
+            <div class="block block-2">🟫</div>
+            <div class="block block-3">⬛</div>
+            <div class="block block-4">🟩</div>
+            <div class="block block-5">🟫</div>
+        </div>
+    </section>
+
+    <!-- ====== آخر الفيديوهات (كروت) ====== -->
+    <section class="latest-videos-section">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">
+                <span class="title-icon">🎬</span>
+                آخر الفيديوهات
+            </h2>
+
+            <div class="videos-grid">
+                <!-- كرت فيديو 1 -->
+                <div class="video-card scroll-reveal">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1587573089734-09cb69c0f2b4?w=400&h=225&fit=crop" alt="فيديو 1">
+                        <div class="video-duration">15:42</div>
+                        <div class="play-overlay">
+                            <span class="play-icon">▶</span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">بناء قلعة عملاقة في السيرفايفل!</h3>
+                        <p class="video-meta">🔥 125K مشاهدة · منذ 3 أيام</p>
+                    </div>
+                </div>
+
+                <!-- كرت فيديو 2 -->
+                <div class="video-card scroll-reveal">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?w=400&h=225&fit=crop" alt="فيديو 2">
+                        <div class="video-duration">22:18</div>
+                        <div class="play-overlay">
+                            <span class="play-icon">▶</span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">تحدي 100 يوم في العالم السفلي</h3>
+                        <p class="video-meta">🔥 89K مشاهدة · منذ أسبوع</p>
+                    </div>
+                </div>
+
+                <!-- كرت فيديو 3 -->
+                <div class="video-card scroll-reveal">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=225&fit=crop" alt="فيديو 3">
+                        <div class="video-duration">10:05</div>
+                        <div class="play-overlay">
+                            <span class="play-icon">▶</span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">أقوى 10 مودات لماينكرافت 2026</h3>
+                        <p class="video-meta">🔥 210K مشاهدة · منذ أسبوعين</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== Videos Section (عرض الفيديوهات + فلترة) ====== -->
+    <section id="videos" class="videos-section">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">
+                <span class="title-icon">📺</span>
+                جميع الفيديوهات
+            </h2>
+
+            <!-- أزرار الفلترة -->
+            <div class="filter-buttons scroll-reveal">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="survival">سيرفايفل</button>
+                <button class="filter-btn" data-filter="creative">كرياتيف</button>
+                <button class="filter-btn" data-filter="pvp">PvP</button>
+                <button class="filter-btn" data-filter="mods">مودات</button>
+            </div>
+
+            <!-- شبكة الفيديوهات -->
+            <div class="videos-grid" id="videosGrid">
+                <!-- فيديو 1 -->
+                <div class="video-card" data-category="survival">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1587573089734-09cb69c0f2b4?w=400&h=225&fit=crop" alt="سيرفايفل">
+                        <div class="video-duration">15:42</div>
+                        <div class="category-tag">سيرفايفل</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">بناء قلعة عملاقة في السيرفايفل!</h3>
+                        <p class="video-meta">🔥 125K مشاهدة · منذ 3 أيام</p>
+                    </div>
+                </div>
+
+                <!-- فيديو 2 -->
+                <div class="video-card" data-category="survival">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?w=400&h=225&fit=crop" alt="سيرفايفل">
+                        <div class="video-duration">22:18</div>
+                        <div class="category-tag">سيرفايفل</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">تحدي 100 يوم في العالم السفلي</h3>
+                        <p class="video-meta">🔥 89K مشاهدة · منذ أسبوع</p>
+                    </div>
+                </div>
+
+                <!-- فيديو 3 -->
+                <div class="video-card" data-category="mods">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=225&fit=crop" alt="مودات">
+                        <div class="video-duration">10:05</div>
+                        <div class="category-tag">مودات</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">أقوى 10 مودات لماينكرافت 2026</h3>
+                        <p class="video-meta">🔥 210K مشاهدة · منذ أسبوعين</p>
+                    </div>
+                </div>
+
+                <!-- فيديو 4 -->
+                <div class="video-card" data-category="creative">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&h=225&fit=crop" alt="كرياتيف">
+                        <div class="video-duration">18:30</div>
+                        <div class="category-tag">كرياتيف</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">بناء مدينة كاملة في كرياتيف!</h3>
+                        <p class="video-meta">🔥 156K مشاهدة · منذ 3 أسابيع</p>
+                    </div>
+                </div>
+
+                <!-- فيديو 5 -->
+                <div class="video-card" data-category="pvp">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&h=225&fit=crop" alt="PvP">
+                        <div class="video-duration">08:45</div>
+                        <div class="category-tag">PvP</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">أقوى لاعب PvP في السيرفر!</h3>
+                        <p class="video-meta">🔥 67K مشاهدة · منذ شهر</p>
+                    </div>
+                </div>
+
+                <!-- فيديو 6 -->
+                <div class="video-card" data-category="mods">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&h=225&fit=crop" alt="مودات">
+                        <div class="video-duration">25:10</div>
+                        <div class="category-tag">مودات</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">تجربة مود الـ Pixelmon الكامل</h3>
+                        <p class="video-meta">🔥 198K مشاهدة · منذ شهر</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== About Page (عنّي) ====== -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">
+                <span class="title-icon">👤</span>
+                عنّي
+            </h2>
+
+            <div class="about-content">
+                <div class="about-image scroll-reveal">
+                    <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=CrafterKing&backgroundColor=b6e3f4" alt="CrafterKing Avatar">
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="850">0</span>
+                            <span class="stat-label">فيديو</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="5">0</span>
+                            <span class="stat-label">سنوات</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="50">0</span>
+                            <span class="stat-label">مليون مشاهدة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-text scroll-reveal">
+                    <h3 class="about-name">CrafterKing</h3>
+                    <p class="about-description">
+                        مرحباً! أنا لاعب ماينكرافت متحمس منذ عام 2020. أحب استكشاف العوالم الجديدة، وبناء المشاريع الضخمة، 
+                        ومشاركة مغامراتي معكم. هدفي هو بناء أكبر مجتمع عربي لمحبي ماينكرافت!
+                    </p>
+                    <p class="about-description">
+                        ألعب في أوضاع مختلفة: Survival, Creative, PvP, وأجرب المودات الممتعة. 
+                        لا تنسوا الاشتراك لمتابعة المزيد من المحتوى الممتع!
+                    </p>
+
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="YouTube">
+                            <span>📺</span>
+                        </a>
+                        <a href="#" class="social-link" title="Twitter">
+                            <span>🐦</span>
+                        </a>
+                        <a href="#" class="social-link" title="Discord">
+                            <span>💬</span>
+                        </a>
+                        <a href="#" class="social-link" title="Instagram">
+                            <span>📸</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== Contact Page (تواصل) ====== -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">
+                <span class="title-icon">📧</span>
+                تواصل معي
+            </h2>
+
+            <div class="contact-content">
+                <div class="contact-info scroll-reveal">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>crafterking@email.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">💬</span>
+                        <div>
+                            <h4>Discord</h4>
+                            <p>discord.gg/crafterking</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <h4>الموقع</h4>
+                            <p>عالم مكعّب 🌍</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form scroll-reveal" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">الاسم</label>
+                        <input type="text" id="name" name="name" placeholder="أدخل اسمك" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" placeholder="أدخل بريدك" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">الرسالة</label>
+                        <textarea id="message" name="message" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-icon">📨</span>
+                        <span class="btn-text">إرسال الرسالة</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== Footer ====== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon">⛏️</span>
+                    <span class="logo-text">CrafterKing</span>
+                </div>
+                <p class="footer-text">© 2026 CrafterKing. جميع الحقوق محفوظة.</p>
+                <p class="footer-text">صُنع بحب ❤️ في عالم مكعّب</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====== Toast Notification ====== -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message">تم الإرسال بنجاح!</span>
+    </div>
+
+    <!-- ربط ملف JavaScript الخارجي -->
+    <script src="script.js"></script>
+</body>
+</html>
